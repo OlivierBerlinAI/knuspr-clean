@@ -1,0 +1,27 @@
+# knuspr-clean
+
+A Firefox extension that cleans up the [knuspr.de](https://www.knuspr.de/) shopping experience.
+
+## Features
+
+- **Auto-sort by unit price** — automatically selects "Preis pro Einheit aufsteigend" on every category page, including after SPA navigation
+- **Disable hover/click menus** — prevents the Inspiration, Marken, and Rezepte nav dropdowns from opening and overlaying the page content
+- **Hide trade banners** — removes the promotional banner carousel from category pages
+
+## Installation
+
+1. Clone or download this repo
+2. Open Firefox and navigate to `about:debugging#/runtime/this-firefox`
+3. Click **Load Temporary Add-on...**
+4. Select the `manifest.json` file from this folder
+
+The extension stays active until Firefox is restarted. To make it permanent, the extension would need to be signed via [addons.mozilla.org](https://addons.mozilla.org/en-US/developers/).
+
+## Files
+
+| File | Description |
+|------|-------------|
+| `manifest.json` | Extension manifest (Manifest V2) |
+| `content.js` | Content script — sort automation and menu disabling |
+| `style.css` | CSS overrides — hides dropdowns and banners |
+| `icon.png` | Extension icon |

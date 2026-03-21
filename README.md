@@ -4,9 +4,10 @@ A Firefox extension that cleans up the [knuspr.de](https://www.knuspr.de/) shopp
 
 ## Screenshots
 
-![Disabled nav menus — Inspiration, Marken and Rezepte dropdowns are blocked](docs/screenshot1.png)
-
-![Auto-selected unit price sort and hidden trade banners](docs/screenshot2.png)
+<table><tr>
+<td><img src="docs/screenshot1.png" alt="Disabled nav menus — Inspiration, Marken and Rezepte dropdowns are blocked"></td>
+<td><img src="docs/screenshot2.png" alt="Auto-selected unit price sort and hidden trade banners"></td>
+</tr></table>
 
 ## Features
 

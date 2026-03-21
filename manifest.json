@@ -1,0 +1,17 @@
+{
+  "manifest_version": 2,
+  "name": "Knuspr Clean",
+  "version": "1.0",
+  "description": "Auto-sort by unit price and disable hovering nav menus on knuspr.de",
+  "content_scripts": [
+    {
+      "matches": ["*://*.knuspr.de/*"],
+      "js": ["content.js"],
+      "css": ["style.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "48": "icon.png"
+  }
+}

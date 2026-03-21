@@ -1,0 +1,33 @@
+/*
+ * Knuspr Clean – CSS overrides
+ *
+ * Disable the hover/click-triggered dropdown menus for Inspiration, Marken, Rezepte.
+ */
+
+/* Hide trade/ad banner carousels in category pages */
+[data-test="tradeBanners_bannerSlider"] {
+  display: none !important;
+}
+   the inner nav, with class "absolute top-full" */
+nav[data-test="header-tabs"] div.absolute.top-full,
+nav[data-test="header-tabs"] div[class*="absolute"][class*="top-full"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Also catch any radix/headless-ui overlay patterns */
+nav[data-test="header-tabs"] [data-state="open"][role="dialog"],
+nav[data-test="header-tabs"] [data-radix-popper-content-wrapper] {
+  display: none !important;
+}
+
+/* Remove hover highlight from the menu buttons so they look inert */
+button[data-test="navigation-tab-INSPIRATION"],
+button[data-test="navigation-tab-BRANDS"],
+button[data-test="navigation-tab-RECIPES"] {
+  pointer-events: none !important;
+  cursor: default !important;
+}

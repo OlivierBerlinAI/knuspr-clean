@@ -2,6 +2,12 @@
 
 A Firefox extension that cleans up the [knuspr.de](https://www.knuspr.de/) shopping experience.
 
+## Screenshots
+
+![Disabled nav menus — Inspiration, Marken and Rezepte dropdowns are blocked](docs/screenshot1.png)
+
+![Auto-selected unit price sort and hidden trade banners](docs/screenshot2.png)
+
 ## Features
 
 - **Auto-sort by unit price** — automatically selects "Preis pro Einheit aufsteigend" on every category page, including after SPA navigation

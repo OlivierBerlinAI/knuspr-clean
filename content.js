@@ -48,6 +48,44 @@
     });
   }
 
+  // ── 1b. Hide articles from blocked brands ──────────────────────────────────
+
+  let blockedBrands = null; // lowercase list, filled after fetch
+  const api = typeof browser !== "undefined" ? browser : chrome;
+
+  fetch(api.runtime.getURL("brands-blocklist.json"))
+    .then((r) => r.json())
+    .then((data) => {
+      blockedBrands = (data.brands || []).map((b) => b.toLowerCase());
+      dbg("Loaded brand blocklist:", blockedBrands);
+      hideBlockedBrandArticles();
+    })
+    .catch((err) => dbg("Failed to load brand blocklist:", err));
+
+  function hideBlockedBrandArticles() {
+    if (!blockedBrands || blockedBrands.length === 0) return;
+
+    const cards = document.querySelectorAll(
+      '[data-test="productCard"], [data-test="product-card"], article[data-test*="product"]'
+    );
+
+    for (const card of cards) {
+      if (card.dataset.knusprBrandChecked) continue;
+
+      const brandEl = card.querySelector(
+        '[data-test="brand"], [data-test="productCard-brand"], [data-test="product-brand"]'
+      );
+      const haystack = (brandEl ? brandEl.textContent : card.textContent || "").toLowerCase();
+      const match = blockedBrands.find((b) => haystack.includes(b));
+
+      card.dataset.knusprBrandChecked = "true";
+      if (match) {
+        card.style.display = "none";
+        dbg("Hid card for blocked brand:", match);
+      }
+    }
+  }
+
   // ── 2. Auto-select "Preis pro Einheit aufsteigend" ──────────────────────────
 
   function debugSortState() {
@@ -163,6 +201,7 @@
 
   function onMutation() {
     disableNavMenus();
+    hideBlockedBrandArticles();
     if (!sortDone && sortRetries < MAX_SORT_RETRIES) {
       sortRetries++;
       if (sortRetries % 5 === 1) debugSortState();

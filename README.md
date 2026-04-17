@@ -14,6 +14,7 @@ A Firefox extension that cleans up the [knuspr.de](https://www.knuspr.de/) shopp
 - **Auto-sort by unit price** — automatically selects "Preis pro Einheit aufsteigend" on every category page, including after SPA navigation
 - **Disable hover/click menus** — prevents the Inspiration, Marken, and Rezepte nav dropdowns from opening and overlaying the page content
 - **Hide trade banners** — removes the promotional banner carousel from category pages
+- **Filter unwanted brands** — hides articles whose brand appears in `brands-blocklist.json` (edit the file and reload the extension)
 
 ## Installation
 
@@ -31,4 +32,5 @@ The extension stays active until Firefox is restarted. To make it permanent, the
 | `manifest.json` | Extension manifest (Manifest V2) |
 | `content.js` | Content script — sort automation and menu disabling |
 | `style.css` | CSS overrides — hides dropdowns and banners |
+| `brands-blocklist.json` | List of brand names whose articles should be hidden |
 | `icon.png` | Extension icon |
